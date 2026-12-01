@@ -61,7 +61,7 @@ h1{font-size:24px;margin:4px 0}h2{font-size:19px;margin:0 0 4px}h3{font-size:15p
 .cmp b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em}.cmp .no b{color:var(--crit)}.cmp .yes b{color:var(--ok)}
 /* evidence table as cards */
 .ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.ev div{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px}.ev b{display:block;font-size:14px;color:var(--c2)}
+.ev div{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px}.ev b{display:block;font-size:14px;color:var(--c2)}.ev.crit ul{margin:4px 0 0;padding-left:17px}.ev.crit li{margin:3px 0}.warnl.crx li::before{content:"📌"}
 .warnl{list-style:none;padding:0;margin:8px 0}.warnl li{font-size:14px;padding:4px 0 4px 26px;position:relative}.warnl li::before{content:"⚠️";position:absolute;left:0}
 /* timeline */
 .tl{border-left:3px solid var(--line);margin:8px 0 0 10px;padding-left:18px}
@@ -101,7 +101,7 @@ table.sv{width:100%;border-collapse:collapse;font-size:14px}table.sv th,table.sv
 <div id="app"></div>
 <p class="note" id="credit"></p>
 </main>
-<script src="compass-data.js?v=14"></script>
+<script src="compass-data.js?v=15"></script>
 <script>
 (function(){
 function A(en,ru,kz){return{en:en,ru:ru,kz:kz}}
@@ -207,7 +207,7 @@ var SD={eco:{
 if(window.EE_CMP_SD)for(var sk in window.EE_CMP_SD)SD[sk]=window.EE_CMP_SD[sk];
 if(window.EE_CMP_ECOSTR)SD.eco.str=window.EE_CMP_ECOSTR;
 var SL={lens:A("The economics lens","Взгляд экономиста","Экономикалық көзқарас"),broad:A("Too broad","Слишком широко","Тым кең"),better:A("Better","Лучше","Жақсырақ"),other:A("Other directions worth testing","Другие направления","Басқа бағыттар"),
- ev:A("Evidence and measurement","Данные и измерение","Деректер мен өлшеу"),warn:A("Watch out","Осторожно","Абай болыңыз"),flow:A("A realistic workflow","Реалистичный порядок работы","Жұмыстың орындалатын реті"),bound:A("Interpretation boundary","Граница интерпретации","Түсіндіру шегі"),
+ ev:A("Evidence and measurement","Данные и измерение","Деректер мен өлшеу"),warn:A("Watch out","Осторожно","Абай болыңыз"),crit:A("Criteria A–D in this subject","Критерии A–D в этом предмете","Осы пәндегі A–D критерийлері"),critI:A("Paraphrased from the IB publication Extended essay: Subject-specific guidance (2026), pp. %P%. Criterion E (reflection): see the reflection guidance in the EE guide.","Пересказ публикации IB Extended essay: Subject-specific guidance (2026), с. %P%. Критерий E (рефлексия): см. раздел о рефлексии в EE guide.","IB Extended essay: Subject-specific guidance (2026) басылымы бойынша, %P% б. E критерийі (рефлексия): EE guide-тағы рефлексия бөлімін қараңыз."),flow:A("A realistic workflow","Реалистичный порядок работы","Жұмыстың орындалатын реті"),bound:A("Interpretation boundary","Граница интерпретации","Түсіндіру шегі"),
  str:A("Structure of the essay","Структура эссе","Эссе құрылымы"),vis:A("Visual evidence","Наглядные данные","Көрнекі деректер"),svl:A("Supervisor questions","Вопросы руководителя","Жетекшінің сұрақтары"),follow:A("Follow the evidence through the essay","Как данные проходят через эссе","Дерек эссе бойымен қалай өтеді")};
 
 // ---------- 4. writing: introduction, body, conclusion
@@ -286,6 +286,8 @@ function sec1(){var r=ROUTE[RS],k="k"+(RS+1);
  h+=gcard("rq")+'<a class="cta" href="index.html#s2">'+esc(T(ROLE=="sup"?U.toBuilderSup:U.toBuilder))+"</a></section>";
  return h}
 function sec2(){return'<section class="card" id="c2"><h2>2. '+esc(T(SEC[1]))+"</h2>"+gcard("ev").replace(/^<h3>/,'<h3 style="margin-top:4px">')+"</section>"}
+var CRN={A:A("Framework","Структура","Құрылым"),B:A("Knowledge and understanding","Знание и понимание","Білім және түсінік"),C:A("Analysis and line of argument","Анализ и линия аргумента","Талдау және дәлел желісі"),D:A("Discussion and evaluation","Обсуждение и оценка","Талқылау және бағалау")};
+function crit(k){var c=(window.EE_CMP_CRIT||{})[k];if(!c)return"";return"<h3>📋 "+esc(T(SL.crit))+'</h3><p class="hint" style="margin-top:0">'+esc(T(SL.critI).replace("%P%",c.p))+'</p><div class="ev crit">'+c.r.map(function(r){return"<div><b>"+r[0]+" · "+esc(T(CRN[r[0]]))+"</b><ul>"+r[1].map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}).join("")+"</div>"+(c.x?'<ul class="warnl crx">'+c.x.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>":"")}
 function sec3(){var d=SD[SUB];
  var h='<section class="card" id="c3"><h2>3. '+esc(T(SEC[2]))+": "+esc(T(SUBJ.filter(function(s){return s[0]==SUB})[0][1]))+"</h2>"+chain(d.ch);
  h+='<div class="boxes">'+box("k1","rq",U.rq,d.rq)+box("k2","",U.task,d.task)+box("k3","",U.an,d.an)+box("k4","sup",U.svq,d.sv)+"</div>";
@@ -299,6 +301,7 @@ function sec3(){var d=SD[SUB];
  h+='<div class="meet">'+box("k2","",U.student,d.pstu)+box("k4","sup",U.supervisor,d.psup)+"</div>";
  h+="<h3>📏 "+esc(T(SL.ev))+'</h3><p class="hint" style="margin-top:0">'+esc(T(d.evI))+'</p><div class="ev">'+d.ev.map(function(r){return"<div><b>"+esc(T(r[0]))+"</b>"+esc(T(r[1]))+"</div>"}).join("")+"</div>";
  h+="<h3>"+esc(T(SL.warn))+'</h3><ul class="warnl">'+d.warn.map(function(x){return"<li>"+esc(T(x))+"</li>"}).join("")+"</ul>";
+ h+=crit(SUB);
  h+="<h3>🛠 "+esc(T(SL.flow))+"</h3>"+steps(d.flow.map(function(f){return f[1]}),d.flow.map(function(f){return f[0]}));
  h+='<div class="box k3" style="margin-top:10px"><span class="lb">🚧 '+esc(T(SL.bound))+"</span><p>"+esc(T(d.bound))+"</p></div>";
  h+="<h3>🧱 "+esc(T(SL.str))+'</h3><p class="hint" style="margin-top:0">'+esc(T(d.strN||SD.eco.strN))+'</p><div class="tl">'+d.str.map(function(s,i){return'<div class="k'+(i%4+1)+'"><b>'+esc(T(s[0]))+(s[2]?" · ~"+s[2]+" "+esc(T(U.words)):"")+"</b>"+esc(T(s[1]))+"</div>"}).join("")+"</div>";
